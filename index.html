@@ -1,154 +1,587 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portfolio de Larbi Ouchalal — ingénieur logiciel embarqué, systèmes embarqués, ingénierie système, développement logiciel et contrôle-commande.">
-<meta name="theme-color" content="#0b1220">
-<meta property="og:title" content="Larbi Ouchalal — Portfolio technique">
-<meta property="og:description" content="Ingénieur logiciel embarqué : C/C++, temps réel, robotique, contrôle-commande.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<title>Larbi Ouchalal — Portfolio technique</title>
-<style>
-:root{--bg:#0b1220;--panel:#111d2e;--panel2:#17263a;--ink:#edf3fb;--muted:#a8b7ca;--line:rgba(190,210,235,.15);--mint:#7dd3c7;--blue:#9bbcff;--max:1120px}
-*{box-sizing:border-box}html{scroll-padding-top:90px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-.skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--mint);color:#081a1a;padding:8px 14px;border-radius:8px;font-weight:700}.skip:focus{left:12px}
-header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.bar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.05em}.brand span{color:var(--mint)}nav{display:flex;gap:22px;color:var(--muted);font-size:.9rem}nav a:hover{color:var(--ink)}.menu{display:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:8px}
-.hero{padding:100px 0 75px;border-top:0}.eyebrow{color:var(--mint);font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.065em;margin:18px 0;max-width:900px}h1 span{color:var(--blue)}.lead{max-width:760px;color:var(--muted);font-size:1.13rem}.actions,.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.btn{display:inline-flex;padding:10px 16px;border:1px solid var(--line);border-radius:9px;font-weight:700}.btn.primary{background:var(--mint);color:#081a1a;border-color:var(--mint)}.chip{border:1px solid var(--line);background:#ffffff06;color:#c8d5e5;padding:5px 11px;border-radius:99px;font-size:.82rem}
-section{padding:72px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.05em;margin:8px 0}.sub{color:var(--muted);max-width:470px;margin:0}
-.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.domain{background:linear-gradient(145deg,var(--panel),#0e1928);border:1px solid var(--line);border-radius:17px;padding:25px;display:flex;flex-direction:column;min-height:270px}.domain-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.number{font-size:.78rem;color:var(--mint);font-weight:800;letter-spacing:.12em}.domain h3{font-size:1.4rem;letter-spacing:-.03em;margin:14px 0 8px}.domain p{color:var(--muted);margin:0 0 15px}.domain .chips{margin-top:auto}.tag{font-size:.76rem;color:#c9d8e9;background:var(--panel2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
-.project-list{display:grid;gap:16px}.project{display:grid;grid-template-columns:180px 1fr;gap:25px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.project-type{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:.1em}.project h3{margin:0 0 5px;font-size:1.25rem}.meta{color:var(--muted);font-size:.9rem}.project p{color:var(--muted);margin:12px 0}.project ul{padding-left:19px;margin:8px 0}.project li{margin:5px 0}.project .chips{margin-top:15px}.project-groups{display:grid;gap:40px}.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}.group-head h3{margin:0;font-size:1.45rem;letter-spacing:-.03em}.project .link{color:var(--mint);font-weight:700}
-.timeline{display:grid;gap:0}.job{display:grid;grid-template-columns:190px 1fr;gap:25px;padding:22px 0;border-bottom:1px solid var(--line)}.date{color:var(--mint);font-weight:700;font-size:.9rem}.job h3{margin:0}.job p{color:var(--muted);margin:8px 0 0}.job .chips{margin-top:12px}.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.edu{padding:17px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}.edu strong{display:block;line-height:1.35}.edu span{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
-.contact{padding:35px;background:linear-gradient(130deg,#172b3d,#122033);border:1px solid var(--line);border-radius:18px}.contact p{color:var(--muted);max-width:650px}footer{padding:25px 0 35px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:15px}
-@media(max-width:760px){.hero{padding:75px 0 60px}.menu{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px;background:#0e1929;border-bottom:1px solid var(--line);flex-direction:column}nav.open{display:flex}.section-head{display:block}.sub{margin-top:12px}.domain-grid,.edu-grid{grid-template-columns:1fr}.project,.job{grid-template-columns:1fr;gap:7px}.domain{min-height:0}footer{flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Larbi Ouchalal — ingénieur logiciel embarqué, systèmes embarqués, ingénierie système, développement logiciel et contrôle-commande.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="Larbi Ouchalal — Portfolio technique">
+  <meta property="og:description" content="Ingénieur logiciel embarqué : C/C++, temps réel, robotique, contrôle-commande.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet">
+  <title>Larbi Ouchalal — Portfolio technique</title>
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111d2e;
+      --panel2: #17263a;
+      --ink: #edf3fb;
+      --muted: #a8b7ca;
+      --line: rgba(190, 210, 235, .15);
+      --mint: #7dd3c7;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 4px;
+    }
+
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 10;
+      background: var(--mint);
+      color: #081a1a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .skip:focus { left: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(11, 18, 32, .9);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -.05em; }
+    .brand span { color: var(--mint); }
+    .header-controls { display: flex; align-items: center; gap: 8px; }
+    nav { display: flex; gap: 22px; color: var(--muted); font-size: .9rem; }
+    nav a:hover { color: var(--ink); }
+
+    .menu, .language {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    .menu { display: none; }
+    .language:hover { border-color: var(--mint); }
+
+    .hero { padding: 100px 0 75px; border-top: 0; }
+    .eyebrow {
+      color: var(--mint);
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+      margin: 18px 0;
+      max-width: 900px;
+    }
+
+    .lead { max-width: 760px; color: var(--muted); font-size: 1.13rem; }
+    .actions, .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .btn { display: inline-flex; padding: 10px 16px; border: 1px solid var(--line); border-radius: 9px; font-weight: 700; }
+    .btn.primary { background: var(--mint); color: #081a1a; border-color: var(--mint); }
+    .chip { border: 1px solid var(--line); background: #ffffff06; color: #c8d5e5; padding: 5px 11px; border-radius: 99px; font-size: .82rem; }
+
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 28px; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.05em; margin: 8px 0; }
+
+    .domain-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .domain {
+      background: linear-gradient(145deg, var(--panel), #0e1928);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+    }
+
+    .domain-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .number { font-size: .78rem; color: var(--mint); font-weight: 800; letter-spacing: .12em; }
+    .domain h3 { font-size: 1.4rem; letter-spacing: -.03em; margin: 14px 0 8px; }
+    .domain p { color: var(--muted); margin: 0 0 15px; }
+    .domain .chips { margin-top: auto; }
+    .tag { font-size: .76rem; color: #c9d8e9; background: var(--panel2); border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; }
+
+    .project-list { display: grid; gap: 16px; }
+    .project {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 25px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .project-type { color: var(--mint); font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
+    .project h3 { margin: 0 0 5px; font-size: 1.25rem; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    .project p { color: var(--muted); margin: 12px 0; }
+    .project ul, .internship ul { padding-left: 19px; margin: 8px 0; }
+    .project li, .internship li { margin: 5px 0; }
+    .project .chips { margin-top: 15px; }
+    .project-groups { display: grid; gap: 40px; }
+    .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+    .group-head h3 { margin: 0; font-size: 1.45rem; letter-spacing: -.03em; }
+    .project .link { color: var(--mint); font-weight: 700; }
+
+    .timeline { display: grid; gap: 0; }
+    .job { display: grid; grid-template-columns: 190px 1fr; gap: 25px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .date { color: var(--mint); font-weight: 700; font-size: .9rem; }
+    .job h3 { margin: 0; }
+    .job p { color: var(--muted); margin: 8px 0 0; }
+    .job .chips { margin-top: 12px; }
+    .internship .meta, .internship .tag, .internship p { color: var(--ink); }
+
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .edu { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #ffffff04; }
+    .edu strong { display: block; line-height: 1.35; }
+    .edu span { display: block; color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+    .contact { padding: 35px; background: linear-gradient(130deg, #172b3d, #122033); border: 1px solid var(--line); border-radius: 18px; }
+    .contact .actions a { overflow-wrap: anywhere; }
+    footer { padding: 25px 0 35px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 15px; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 75px 0 60px; }
+      .bar { gap: 10px; }
+      .menu { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 18px 22px;
+        background: #0e1929;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+      }
+      nav.open { display: flex; }
+      .section-head { display: block; }
+      .domain-grid, .edu-grid { grid-template-columns: 1fr; }
+      .project, .job { grid-template-columns: 1fr; gap: 7px; }
+      .domain { min-height: 0; }
+      footer { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
-<header><div class="wrap bar">
-<a class="brand" href="#top">LO<span>.</span></a>
-<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Navigation principale">
-<a href="#domaines">Domaines</a><a href="#projets">Projets</a><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
-</nav></div></header>
-<main id="main" tabindex="-1">
-<section class="hero" id="top">
-<div class="wrap">
-<div class="eyebrow">Portfolio technique</div>
-<h1>Larbi Ouchalal<br></h1>
-<p class="lead">Je développe des solutions à l’intersection des systèmes embarqués, du logiciel, de l’ingénierie système et du contrôle-commande. Ce portfolio présente mes domaines de compétences et des exemples concrets issus de mes expériences.</p>
-<div class="actions"><a class="btn primary" href="#domaines">Explorer mes domaines ↓</a><a class="btn" href="mailto:larbiouchalalpro@gmail.com">Me contacter</a><a class="btn" href="https://www.linkedin.com/in/larbi-ouchalal-469111202/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-</div>
-</section>
+  <a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
 
-<section id="domaines"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Expertise</div><h2>Mes domaines de compétences</h2></div></div>
-<div class="domain-grid">
-<article class="domain"><div class="domain-head"><span class="number">01 / MÉTHODES & ARCHITECTURE</span></div><h3>Ingénierie système</h3><p>Modélisation des systèmes (MBSE), ingénierie des exigences.</p><div class="chips"><span class="tag">UML</span><span class="tag">SysML</span><span class="tag">Arcadia</span><span class="tag">MagicDraw</span><span class="tag">Cycle en V</span></div></article>
-<article class="domain"><div class="domain-head"><span class="number">02 / MATÉRIEL & TEMPS RÉEL</span></div><h3>Systèmes embarqués</h3><p>Développement embarqué, interaction avec les composants matériels, échanges de données et contraintes de fonctionnement en temps réel.</p><div class="chips"><span class="tag">PIC16</span><span class="tag">C167</span><span class="tag">STM32</span><span class="tag">Arduino</span><span class="tag">CAN</span><span class="tag">UART</span><span class="tag">SENT</span><span class="tag">PWM</span><span class="tag">Multithreading</span></div></article>
-<article class="domain"><div class="domain-head"><span class="number">03 / CONCEPTION & DÉVELOPPEMENT</span></div><h3>Développement logiciel</h3><p>Conception de briques logicielles, programmation, interfaces de supervision et outils de développement.</p><div class="chips"><span class="tag">C</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Qt</span><span class="tag">QML</span><span class="tag">Linux</span><span class="tag">GitLab</span></div></article>
-<article class="domain"><div class="domain-head"><span class="number">04 / MODÉLISATION & COMMANDE</span></div><h3>Automatique et informatique industrielle</h3><p>Asservissement, modélisation des systèmes (modèle entrée/sortie, modèle d’état), instrumentation, programmation industrielle (API).</p><div class="chips"><span class="tag">Lois d’asservissement</span><span class="tag">MATLAB / Simulink</span><span class="tag">Réseaux industriels</span><span class="tag">Réseaux de Petri</span></div></article>
-</div></div></section>
-
-<section id="projets"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Mise en pratique</div><h2>Projets & réalisations</h2></div></div>
-<div class="project-groups">
-<div class="group"><div class="group-head"><span class="number">01 / MÉTHODES & ARCHITECTURE</span><h3>Ingénierie système</h3></div><div class="project-list">
-<article class="project"><div><div class="project-type">INGÉNIERIE SYSTÈME · SYSML</div><div class="meta">Université Toulouse III<br>2023–2024<br>Projet de M2, équipe de 5</div></div><div><h3>Conception SysML d’un robot planteur autonome</h3><p>Conception système d’un robot mobile de plantation sur planches permanentes, de l’expression du besoin jusqu’au choix des composants matériels, réalisée avec MagicDraw.</p><ul><li>Analyse des besoins du client, diagramme des exigences et matrice de traçabilité besoins / exigences.</li><li>Diagrammes de contexte, de cas d’utilisation et de séquence : configuration, déplacement, plantation, maintenance curative et gestion des obstacles.</li><li>Architectures logique et physique, puis diagramme de bloc interne : Raspberry Pi, actionneurs pilotés en PWM, capteurs en I2C et UART, batterie 12 V.</li></ul><div class="chips"><span class="tag">SysML</span><span class="tag">MagicDraw</span><span class="tag">Exigences</span><span class="tag">Raspberry Pi</span><span class="tag">PWM / I2C / UART</span></div></div></article>
-<article class="project"><div><div class="project-type">INGÉNIERIE SYSTÈME · MBSE</div><div class="meta">Université Toulouse III<br>2023–2024<br>TP de M2, binôme</div></div><div><h3>Modélisation MBSE d’un système de location de vélos avec Arcadia Capella</h3><p>Modélisation d’un système de remplacement pour le service de location de vélos de Toulouse (Vélo Toulouse System), avec la méthodologie MBSE, sur les couches d’analyse système et d’architecture logique.</p><ul><li>Schéma « boîte noire » du système et identification de six acteurs externes : usager, centre d’autorisation CB, système legacy, opérateur central, voleur et cybercriminel.</li><li>Fonctions du système et interactions avec celles des acteurs, puis formalisation des exigences système avec traçabilité vers les exigences client.</li><li>Architecture logique « boîte blanche » : trois composants (Station, Cycle, Système d’information), allocation des fonctions et interfaces internes.</li><li>Chaîne fonctionnelle et diagramme de séquence d’une exigence client, puis exigences des sous-systèmes et préparation de l’intégration, de la vérification et de la validation.</li></ul><div class="chips"><span class="tag">Arcadia / Capella</span><span class="tag">MBSE</span><span class="tag">Analyse système</span><span class="tag">Architecture logique</span><span class="tag">Exigences</span></div></div></article>
-</div></div>
-
-<div class="group"><div class="group-head"><span class="number">02 / CONCEPTION & DÉVELOPPEMENT</span><h3>Développement logiciel et Systémes embarqués</h3></div><div class="project-list">
-<article class="project"><div><div class="project-type">Développement · ROBOTIQUE</div><div class="meta">Université Toulouse III<br>2022–2023<br>Projet de M1, équipe de 4</div></div><div><h3>Bibliothèque de commande d’un bras robot Dobot Magician</h3><p>Création d’une bibliothèque Arduino pour piloter une maquette composée d’un bras robot, de deux convoyeurs et de capteurs, à partir de réseaux de Petri. Elle est destinée aux travaux pratiques de systèmes à événements discrets.</p><ul><li>Communication série (UART) entre une carte Arduino Mega 2560 et le robot, en s’appuyant sur les bibliothèques du constructeur.</li><li>Fonctions booléennes en C/C++ pour la pince, les convoyeurs, le capteur infrarouge, le capteur de couleur et les positions prédéfinies du bras.</li><li>Scénario de tri de pièces par couleur, modélisé en réseau de Petri puis testé sur la maquette réelle en commande en boucle ouverte.</li><li>Défaut de centrage des pièces repéré pendant les essais et corrigé par une pièce de guidage conçue sous SolidWorks pour l’impression 3D.</li></ul><p><a class="link" href="https://youtu.be/6_xvY-7Ddyo" target="_blank" rel="noopener">Voir la vidéo du scénario ↗</a></p><div class="chips"><span class="tag">C / C++</span><span class="tag">Arduino Mega</span><span class="tag">UART</span><span class="tag">Réseaux de Petri</span><span class="tag">SolidWorks</span></div></div></article>
-</div></div>
-</div></div></section>
-
-<section id="experience"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Parcours professionnel</div><h2>Expérience</h2></div></div>
-<div class="timeline">
-<div class="job"><div class="date">Février – Août 2026</div><div><h3>Stage ingénieur logiciel embarqué · AVSimulation (Sogeclair)</h3><div class="meta">Boulogne-Billancourt</div>
-    <div class="chips">
-      <span class="tag">C++</span>
-      <span class="tag">Qt</span>
-      <span class="tag">QML</span>
-      <span class="tag">Jira</span>
-      <span class="tag">Linux</span>
-      <span class="tag">GitLab</span>
-      <span class="tag">Agile (Scrum)</span>
-      <span class="tag">Contrainte temps réel</span>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">LO<span>.</span></a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#domaines" data-en="Skills">Domaines</a>
+        <a href="#projets" data-en="Projects">Projets</a>
+        <a href="#experience" data-en="Experience">Expérience</a>
+        <a href="#formation" data-en="Education">Formation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <button class="language" type="button" lang="en" aria-label="View portfolio in English" hidden>EN</button>
+      </div>
     </div>
-    <ul>
-      <li>Conception et développement d’une brique logicielle embarquée en C++ pour l’acquisition des données de pédales automobiles via le protocole SENT (SAE J2716).</li>
-      <li>Conversion, traitement et transmission des données en temps réel via le protocole UDP.</li>
-      <li>Développement d’un module de contrôle des vibrations haptiques des pédales par génération de signaux PWM, piloté dynamiquement à partir des données UDP reçues en temps réel.</li>
-      <li>Conception et développement d’une IHM en QML/Qt pour le diagnostic et la supervision de l’état des composants matériels d’un simulateur de conduite.</li>
-    </ul>
-</div>
-</div>
-<div class="job">
-  <div class="date">Avril – Septembre 2024</div>
-  <div>
-    <h3>Stage ingénieur logiciel robotique · Quantum Surgical</h3>
-    <div class="meta">Montpellier</div>
-    <div class="chips">
-      <span class="tag">C#</span>
-      <span class="tag">C++</span>
-      <span class="tag">Python</span>
-      <span class="tag">VAL3</span>
-      <span class="tag">GitLab</span>
-      <span class="tag">Jira</span>
-      <span class="tag">VS Code</span>
-      <span class="tag">Agile (Scrum)</span>
-      <span class="tag">Bras Robotique Staubli</span>
-    </div>
-    <ul>
-      <li>Développement d’une brique logicielle de communication entre un logiciel et un robot Staubli via le protocole UDP.</li>
-      <li>Conception et implémentation d’une brique logicielle de contrôle en temps réel de la position d’un robot, basée sur une loi d’asservissement PID.</li>
-      <li>Acquisition et traitement de données récupérées à partir d’une caméra.</li>
-      <li>Création d’un outil en Python pour la modélisation et l’analyse des performances du système de contrôle.</li>
-    </ul>
-    <p>
-      <a class="btn"
-         href="https://drive.google.com/file/d/125hcgSePmnahoyhz0QrbZfKtGAOVj4w2/view?usp=drive_link"
-         target="_blank"
-         rel="noopener noreferrer">Voir la vidéo</a>
-    </p>
-  </div>
-</div>
-<div class="job"><div class="date">Novembre 2021 – Janvier 2022</div><div><h3>Stage technicien en instrumentation · SORFERT SPA</h3><div class="meta">Arzew, Algérie · Complexe d’ammoniac et d’urée</div>
-    <ul>
-      <li>Etude des procédés de production d’ammoniac et d’urée.</li>
-      <li>Etude de la chaîne de mesure (capteurs de température, niveau, pression et débit, transmetteurs 4–20 mA) et des vannes de régulation pneumatiques</li>
-      <li>Etude des systèmes DCS / ESD et de la communication HART.</li>
-    </ul>
-    <div class="chips"><span class="tag">Instrumentation</span><span class="tag">4–20 mA</span><span class="tag">DCS / ESD</span><span class="tag">HART</span><span class="tag">Vannes de régulation</span></div></div></div>
-</div></div></section>
+  </header>
 
-<section id="formation"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Parcours académique</div><h2>Formation</h2></div></div>
-<div class="edu-grid">
-<div class="edu"><strong>Master EEA — Systèmes Automatiques Mobiles</strong><span>Université Paris-Saclay · 2024–2026</span></div>
-<div class="edu"><strong>Master EEA — Ingénierie des Systèmes Temps Réel</strong><span>Université Toulouse III – Paul Sabatier · 2022–2024</span></div>
-<div class="edu"><strong>Cycle d’ingénieur — Automatique et Informatique Industrielle</strong><span>École Nationale Polytechnique d’Oran · 2020–2022</span></div>
-<div class="edu"><strong>Classes Préparatoires aux Grandes Écoles</strong><span>ESGEE, Oran · 2018–2020</span></div>
-</div><div class="chips"><span class="chip">Français : bilingue</span><span class="chip">Anglais : bilingue</span><span class="chip">Permis B</span></div>
-</div></section>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="eyebrow" data-en="Technical portfolio">Portfolio technique</div>
+        <h1>Larbi Ouchalal</h1>
+        <p class="lead" data-en="I develop solutions that combine embedded systems, software, systems engineering, and control engineering. This portfolio presents my areas of expertise and examples from my work.">Je développe des solutions à l’intersection des systèmes embarqués, du logiciel, de l’ingénierie système et du contrôle-commande. Ce portfolio présente mes domaines de compétences et des exemples concrets issus de mes expériences.</p>
+        <div class="actions">
+          <a class="btn primary" href="#domaines" data-en="Explore my skills ↓">Explorer mes domaines ↓</a>
+          <a class="btn" href="mailto:larbiouchalalpro@gmail.com" data-en="Contact me">Me contacter</a>
+          <a class="btn" href="https://www.linkedin.com/in/larbi-ouchalal-469111202/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
 
-<section id="contact"><div class="wrap"><div class="contact"><div class="eyebrow">Contact</div><h2>Échangeons sur vos projets.</h2>
-<div class="actions"><a class="btn primary" href="mailto:larbiouchalalpro@gmail.com">larbiouchalalpro@gmail.com ↗</a><a class="btn" href="tel:+33745640437">07 45 64 04 37</a><a class="btn" href="https://www.linkedin.com/in/larbi-ouchalal-469111202/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></div></section>
+    <section id="domaines">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Expertise</div>
+            <h2 data-en="Areas of expertise">Mes domaines de compétences</h2>
+          </div>
+        </div>
+        <div class="domain-grid">
+          <article class="domain">
+            <div class="domain-head"><span class="number" data-en="01 / METHODS &amp; ARCHITECTURE">01 / MÉTHODES &amp; ARCHITECTURE</span></div>
+            <h3 data-en="Systems engineering">Ingénierie système</h3>
+            <p data-en="Model-based systems engineering (MBSE) and requirements engineering.">Modélisation des systèmes (MBSE), ingénierie des exigences.</p>
+            <div class="chips">
+              <span class="tag">UML</span>
+              <span class="tag">SysML</span>
+              <span class="tag">Arcadia</span>
+              <span class="tag">MagicDraw</span>
+              <span class="tag" data-en="V-model">Cycle en V</span>
+            </div>
+          </article>
 
-</main>
-<footer class="wrap"><span>© <span id="year">2026</span> Larbi Ouchalal</span><span>Portfolio technique</span></footer>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const b=document.querySelector('.menu'),n=document.querySelector('#nav');
-const closeMenu=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')};
-b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
-n.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){closeMenu();b.focus()}});
-</script>
+          <article class="domain">
+            <div class="domain-head"><span class="number" data-en="02 / HARDWARE &amp; REAL-TIME SYSTEMS">02 / MATÉRIEL &amp; TEMPS RÉEL</span></div>
+            <h3 data-en="Embedded systems">Systèmes embarqués</h3>
+            <p data-en="Embedded development, hardware interfaces, data exchange, and real-time operating constraints.">Développement embarqué, interaction avec les composants matériels, échanges de données et contraintes de fonctionnement en temps réel.</p>
+            <div class="chips">
+              <span class="tag">PIC16</span><span class="tag">C167</span><span class="tag">STM32</span><span class="tag">Arduino</span><span class="tag">CAN</span><span class="tag">UART</span><span class="tag">SENT</span><span class="tag">PWM</span><span class="tag">Multithreading</span>
+            </div>
+          </article>
+
+          <article class="domain">
+            <div class="domain-head"><span class="number" data-en="03 / DESIGN &amp; DEVELOPMENT">03 / CONCEPTION &amp; DÉVELOPPEMENT</span></div>
+            <h3 data-en="Software development">Développement logiciel</h3>
+            <p data-en="Software component design, programming, monitoring interfaces, and development tools.">Conception de briques logicielles, programmation, interfaces de supervision et outils de développement.</p>
+            <div class="chips">
+              <span class="tag">C</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Qt</span><span class="tag">QML</span><span class="tag">Linux</span><span class="tag">GitLab</span>
+            </div>
+          </article>
+
+          <article class="domain">
+            <div class="domain-head"><span class="number" data-en="04 / MODELING &amp; CONTROL">04 / MODÉLISATION &amp; COMMANDE</span></div>
+            <h3 data-en="Control engineering and industrial computing">Automatique et informatique industrielle</h3>
+            <p data-en="Feedback control, system modeling (input/output and state-space models), instrumentation, and PLC programming.">Asservissement, modélisation des systèmes (modèle entrée/sortie, modèle d’état), instrumentation, programmation industrielle (API).</p>
+            <div class="chips">
+              <span class="tag" data-en="Feedback control laws">Lois d’asservissement</span>
+              <span class="tag">MATLAB / Simulink</span>
+              <span class="tag" data-en="Industrial networks">Réseaux industriels</span>
+              <span class="tag" data-en="Petri nets">Réseaux de Petri</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-en="Applied work">Mise en pratique</div>
+            <h2 data-en="Projects">Projets &amp; réalisations</h2>
+          </div>
+        </div>
+
+        <div class="project-groups">
+          <div class="group">
+            <div class="group-head">
+              <span class="number" data-en="01 / METHODS &amp; ARCHITECTURE">01 / MÉTHODES &amp; ARCHITECTURE</span>
+              <h3 data-en="Systems engineering">Ingénierie système</h3>
+            </div>
+            <div class="project-list">
+              <article class="project">
+                <div>
+                  <div class="project-type" data-en="SYSTEMS ENGINEERING · SYSML">INGÉNIERIE SYSTÈME · SYSML</div>
+                  <div class="meta">Université Toulouse III<br>2023–2024<br><span data-en="Second-year master’s project">Projet de M2</span></div>
+                </div>
+                <div>
+                  <h3 data-en="SysML design of an autonomous planting robot">Conception SysML d’un robot planteur autonome</h3>
+                  <p data-en="Designed a mobile robot to plant crops in permanent beds using MagicDraw, from defining the need to selecting hardware components.">Conception système d’un robot mobile de plantation sur planches permanentes, de l’expression du besoin jusqu’au choix des composants matériels, réalisée avec MagicDraw.</p>
+                  <ul>
+                    <li data-en="Analyzed customer needs and created a requirements diagram and a traceability matrix linking needs to requirements.">Analyse des besoins du client, diagramme des exigences et matrice de traçabilité besoins / exigences.</li>
+                    <li data-en="Created context, use-case, and sequence diagrams for setup, movement, planting, corrective maintenance, and obstacle handling.">Diagrammes de contexte, de cas d’utilisation et de séquence : configuration, déplacement, plantation, maintenance curative et gestion des obstacles.</li>
+                    <li data-en="Designed the logical and physical architectures and an internal block diagram covering the Raspberry Pi, PWM-controlled actuators, I2C and UART sensors, and a 12 V battery.">Architectures logique et physique, puis diagramme de bloc interne : Raspberry Pi, actionneurs pilotés en PWM, capteurs en I2C et UART, batterie 12 V.</li>
+                  </ul>
+                  <div class="chips">
+                    <span class="tag">SysML</span><span class="tag">MagicDraw</span><span class="tag" data-en="Requirements">Exigences</span><span class="tag">Raspberry Pi</span><span class="tag">PWM / I2C / UART</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project">
+                <div>
+                  <div class="project-type" data-en="SYSTEMS ENGINEERING · MBSE">INGÉNIERIE SYSTÈME · MBSE</div>
+                  <div class="meta">Université Toulouse III<br>2023–2024<br><span data-en="Second-year master’s project">Projet de M2</span></div>
+                </div>
+                <div>
+                  <h3 data-en="MBSE modeling of a bike rental system with Arcadia Capella">Modélisation MBSE d’un système de location de vélos avec Arcadia Capella</h3>
+                  <p data-en="Modeled a replacement for the Toulouse bike rental system (Vélo Toulouse System), using MBSE at the system analysis and logical architecture levels.">Modélisation d’un système de remplacement pour le service de location de vélos de Toulouse (Vélo Toulouse System), avec la méthodologie MBSE, sur les couches d’analyse système et d’architecture logique.</p>
+                  <ul>
+                    <li data-en="Created a black-box model and identified six external actors: a user, a card authorization center, a legacy system, a central operator, a thief, and a cybercriminal.">Schéma « boîte noire » du système et identification de six acteurs externes : usager, centre d’autorisation CB, système legacy, opérateur central, voleur et cybercriminel.</li>
+                    <li data-en="Modeled system functions and their interactions with external actors, then defined system requirements and traced them to customer requirements.">Fonctions du système et interactions avec celles des acteurs, puis formalisation des exigences système avec traçabilité vers les exigences client.</li>
+                    <li data-en="Designed the white-box logical architecture with three components (Station, Bike, and Information System), function allocation, and internal interfaces.">Architecture logique « boîte blanche » : trois composants (Station, Cycle, Système d’information), allocation des fonctions et interfaces internes.</li>
+                    <li data-en="Created a functional chain and sequence diagram for a customer requirement, then defined subsystem requirements and prepared for integration, verification, and validation.">Chaîne fonctionnelle et diagramme de séquence d’une exigence client, puis exigences des sous-systèmes et préparation de l’intégration, de la vérification et de la validation.</li>
+                  </ul>
+                  <div class="chips">
+                    <span class="tag">Arcadia / Capella</span><span class="tag">MBSE</span><span class="tag" data-en="System analysis">Analyse système</span><span class="tag" data-en="Logical architecture">Architecture logique</span><span class="tag" data-en="Requirements">Exigences</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-head">
+              <span class="number" data-en="02 / DESIGN &amp; DEVELOPMENT">02 / CONCEPTION &amp; DÉVELOPPEMENT</span>
+              <h3 data-en="Software development and embedded systems">Développement logiciel et systèmes embarqués</h3>
+            </div>
+            <div class="project-list">
+              <article class="project">
+                <div>
+                  <div class="project-type" data-en="DEVELOPMENT · ROBOTICS">Développement · ROBOTIQUE</div>
+                  <div class="meta">Université Toulouse III<br>2022–2023<br><span data-en="First-year master’s project">Projet de M1</span></div>
+                </div>
+                <div>
+                  <h3 data-en="Control library for a Dobot Magician robotic arm">Bibliothèque de commande d’un bras robot Dobot Magician</h3>
+                  <p data-en="Built an Arduino library to control a test rig with a robotic arm, two conveyors, and sensors using Petri nets. The rig is used in practical classes on discrete-event systems.">Création d’une bibliothèque Arduino pour piloter une maquette composée d’un bras robot, de deux convoyeurs et de capteurs, à partir de réseaux de Petri. Elle est destinée aux travaux pratiques de systèmes à événements discrets.</p>
+                  <ul>
+                    <li data-en="Established UART communication between an Arduino Mega 2560 and the robot using the manufacturer’s libraries.">Communication série (UART) entre une carte Arduino Mega 2560 et le robot, en s’appuyant sur les bibliothèques du constructeur.</li>
+                    <li data-en="Wrote Boolean functions in C/C++ for the gripper, conveyors, infrared sensor, color sensor, and preset arm positions.">Fonctions booléennes en C/C++ pour la pince, les convoyeurs, le capteur infrarouge, le capteur de couleur et les positions prédéfinies du bras.</li>
+                    <li data-en="Modeled a color-sorting scenario with a Petri net and tested it on the physical rig using open-loop control.">Scénario de tri de pièces par couleur, modélisé en réseau de Petri puis testé sur la maquette réelle en commande en boucle ouverte.</li>
+                    <li data-en="Identified a part-centering issue during testing and designed a 3D-printable guide in SolidWorks to correct it.">Défaut de centrage des pièces repéré pendant les essais et corrigé par une pièce de guidage conçue sous SolidWorks pour l’impression 3D.</li>
+                  </ul>
+                  <p><a class="link" href="https://youtu.be/6_xvY-7Ddyo" target="_blank" rel="noopener" data-en="Watch the sorting demo ↗">Voir la vidéo du scénario ↗</a></p>
+                  <div class="chips">
+                    <span class="tag">C / C++</span><span class="tag">Arduino Mega</span><span class="tag">UART</span><span class="tag" data-en="Petri nets">Réseaux de Petri</span><span class="tag">SolidWorks</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-en="Work history">Parcours professionnel</div>
+            <h2 data-en="Experience">Expérience</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="job internship">
+            <div class="date" data-en="February – August 2026">Février – Août 2026</div>
+            <div>
+              <h3 data-en="Embedded Software Engineering Intern · AVSimulation (Sogeclair)">Stage ingénieur logiciel embarqué · AVSimulation (Sogeclair)</h3>
+              <div class="meta">Boulogne-Billancourt</div>
+              <div class="chips">
+                <span class="tag">C++</span><span class="tag">Qt</span><span class="tag">QML</span><span class="tag">Jira</span><span class="tag">Linux</span><span class="tag">GitLab</span><span class="tag">Agile (Scrum)</span><span class="tag" data-en="Real-time constraints">Contrainte temps réel</span>
+              </div>
+              <ul>
+                <li data-en="Designed and developed an embedded C++ component to acquire automotive pedal data over the SENT protocol (SAE J2716).">Conception et développement d’une brique logicielle embarquée en C++ pour l’acquisition des données de pédales automobiles via le protocole SENT (SAE J2716).</li>
+                <li data-en="Converted, processed, and transmitted data in real time over UDP.">Conversion, traitement et transmission des données en temps réel via le protocole UDP.</li>
+                <li data-en="Developed a module that controls haptic pedal vibrations by generating PWM signals based on incoming real-time UDP data.">Développement d’un module de contrôle des vibrations haptiques des pédales par génération de signaux PWM, piloté dynamiquement à partir des données UDP reçues en temps réel.</li>
+                <li data-en="Designed and developed a Qt/QML interface to diagnose and monitor the hardware components of a driving simulator.">Conception et développement d’une IHM en QML/Qt pour le diagnostic et la supervision de l’état des composants matériels d’un simulateur de conduite.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="job internship">
+            <div class="date" data-en="April – September 2024">Avril – Septembre 2024</div>
+            <div>
+              <h3 data-en="Robotics Software Engineering Intern · Quantum Surgical">Stage ingénieur logiciel robotique · Quantum Surgical</h3>
+              <div class="meta">Montpellier</div>
+              <div class="chips">
+                <span class="tag">C#</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">VAL3</span><span class="tag">GitLab</span><span class="tag">Jira</span><span class="tag">VS Code</span><span class="tag">Agile (Scrum)</span><span class="tag" data-en="Stäubli robotic arm">Bras Robotique Staubli</span>
+              </div>
+              <ul>
+                <li data-en="Developed a software component for UDP communication between an application and a Stäubli robot.">Développement d’une brique logicielle de communication entre un logiciel et un robot Staubli via le protocole UDP.</li>
+                <li data-en="Designed and implemented a real-time robot position controller using PID feedback.">Conception et implémentation d’une brique logicielle de contrôle en temps réel de la position d’un robot, basée sur une loi d’asservissement PID.</li>
+                <li data-en="Acquired and processed camera data.">Acquisition et traitement de données récupérées à partir d’une caméra.</li>
+                <li data-en="Built a Python tool to model and analyze control system performance.">Création d’un outil en Python pour la modélisation et l’analyse des performances du système de contrôle.</li>
+              </ul>
+              <p><a class="btn" href="https://drive.google.com/file/d/125hcgSePmnahoyhz0QrbZfKtGAOVj4w2/view?usp=drive_link" target="_blank" rel="noopener noreferrer" data-en="Watch the video">Voir la vidéo</a></p>
+            </div>
+          </div>
+
+          <div class="job">
+            <div class="date" data-en="November 2021 – January 2022">Novembre 2021 – Janvier 2022</div>
+            <div>
+              <h3 data-en="Instrumentation Technician Intern · SORFERT SPA">Stage technicien en instrumentation · SORFERT SPA</h3>
+              <div class="meta" data-en="Arzew, Algeria · Ammonia and urea complex">Arzew, Algérie · Complexe d’ammoniac et d’urée</div>
+              <ul>
+                <li data-en="Studied ammonia and urea production processes.">Étude des procédés de production d’ammoniac et d’urée.</li>
+                <li data-en="Studied measurement chains for temperature, level, pressure, and flow, including 4–20 mA transmitters and pneumatic control valves.">Étude de la chaîne de mesure (capteurs de température, niveau, pression et débit, transmetteurs 4–20 mA) et des vannes de régulation pneumatiques.</li>
+                <li data-en="Studied DCS and ESD systems and HART communication.">Étude des systèmes DCS / ESD et de la communication HART.</li>
+              </ul>
+              <div class="chips">
+                <span class="tag">Instrumentation</span><span class="tag">4–20 mA</span><span class="tag">DCS / ESD</span><span class="tag">HART</span><span class="tag" data-en="Control valves">Vannes de régulation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formation">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-en="Academic background">Parcours académique</div>
+            <h2 data-en="Education">Formation</h2>
+          </div>
+        </div>
+        <div class="edu-grid">
+          <div class="edu">
+            <strong data-en="Master’s in Electronics, Electrical Engineering and Automation — Mobile Automatic Systems">Master EEA — Systèmes Automatiques Mobiles</strong>
+            <span>Université Paris-Saclay · 2024–2026</span>
+          </div>
+          <div class="edu">
+            <strong data-en="Master’s in Electronics, Electrical Engineering and Automation — Real-Time Systems Engineering">Master EEA — Ingénierie des Systèmes Temps Réel</strong>
+            <span>Université Toulouse III – Paul Sabatier · 2022–2024</span>
+          </div>
+          <div class="edu">
+            <strong data-en="Engineering Degree Program — Control Engineering and Industrial Computing">Cycle d’ingénieur — Automatique et Informatique Industrielle</strong>
+            <span>École Nationale Polytechnique d’Oran · 2020–2022</span>
+          </div>
+          <div class="edu">
+            <strong data-en="Preparatory Classes for the Grandes Écoles">Classes Préparatoires aux Grandes Écoles</strong>
+            <span>ESGEE, Oran · 2018–2020</span>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip" data-en="French: bilingual">Français : bilingue</span>
+          <span class="chip" data-en="English: bilingual">Anglais : bilingue</span>
+          <span class="chip" data-en="Category B driving licence">Permis B</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div class="eyebrow">Contact</div>
+          <h2 data-en="Let’s talk about your projects.">Échangeons sur vos projets.</h2>
+          <div class="actions">
+            <a class="btn primary" href="mailto:larbiouchalalpro@gmail.com">larbiouchalalpro@gmail.com ↗</a>
+            <a class="btn" href="tel:+33745640437" data-en="+33 7 45 64 04 37">07 45 64 04 37</a>
+            <a class="btn" href="https://www.linkedin.com/in/larbi-ouchalal-469111202/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Larbi Ouchalal</span>
+    <span data-en="Technical portfolio">Portfolio technique</span>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu');
+    const navigation = document.getElementById('nav');
+    const languageButton = document.querySelector('.language');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function setMenuOpen(open) {
+      navigation.classList.toggle('open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    }
+
+    menuButton.addEventListener('click', () => {
+      setMenuOpen(!navigation.classList.contains('open'));
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navigation.classList.contains('open')) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    const translations = Array.from(document.querySelectorAll('[data-en]'), element => ({
+      element,
+      french: element.textContent,
+      english: element.dataset.en
+    }));
+    const frenchTitle = document.title;
+    const storageKey = 'portfolio-language';
+
+    function setLanguage(language) {
+      const isEnglish = language === 'en';
+
+      translations.forEach(({ element, french, english }) => {
+        element.textContent = isEnglish ? english : french;
+      });
+
+      document.documentElement.lang = language;
+      document.title = isEnglish ? 'Larbi Ouchalal — Technical Portfolio' : frenchTitle;
+      navigation.setAttribute('aria-label', isEnglish ? 'Main navigation' : 'Navigation principale');
+      languageButton.textContent = isEnglish ? 'FR' : 'EN';
+      languageButton.lang = isEnglish ? 'fr' : 'en';
+      languageButton.setAttribute(
+        'aria-label',
+        isEnglish ? 'Afficher le portfolio en français' : 'View portfolio in English'
+      );
+    }
+
+    let initialLanguage = 'fr';
+
+    try {
+      if (localStorage.getItem(storageKey) === 'en') {
+        initialLanguage = 'en';
+      }
+    } catch {
+      // French remains the default when storage is unavailable.
+    }
+
+    setLanguage(initialLanguage);
+    languageButton.hidden = false;
+
+    languageButton.addEventListener('click', () => {
+      const language = document.documentElement.lang === 'en' ? 'fr' : 'en';
+      setLanguage(language);
+
+      try {
+        localStorage.setItem(storageKey, language);
+      } catch {
+        // The current language still changes when storage is unavailable.
+      }
+    });
+  </script>
 </body>
 </html>
